@@ -15,12 +15,11 @@ STRATIQ is a cloud-based trading automation platform foundation. The initial mil
 ## Structure
 
 ```text
-apps/web       React frontend
-apps/api       FastAPI API
-apps/worker    Redis worker process
-packages/      Shared packages
-infra/         Infrastructure assets
-docs/          Architecture and setup documentation
+frontend/          React frontend
+backend/           FastAPI API and database infrastructure
+backend/worker/    Separate Redis worker process
+infrastructure/    Docker and infrastructure assets
+docs/              Architecture and setup documentation
 ```
 
 ## Prerequisites
@@ -59,6 +58,7 @@ Services:
 ```bash
 pnpm test:api
 pnpm lint:api
+pnpm test:worker
 pnpm build:web
 pnpm lint:web
 docker compose config
@@ -67,6 +67,6 @@ docker compose config
 ## Database migrations
 
 ```bash
-uv run --project apps/api alembic -c apps/api/alembic.ini revision --autogenerate -m "describe change"
-uv run --project apps/api alembic -c apps/api/alembic.ini upgrade head
+uv run --project backend alembic -c backend/alembic.ini revision --autogenerate -m "describe change"
+uv run --project backend alembic -c backend/alembic.ini upgrade head
 ```

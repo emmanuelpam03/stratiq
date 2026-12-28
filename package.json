@@ -3,11 +3,12 @@
   "private": true,
   "packageManager": "pnpm@12.23.0",
   "scripts": {
-    "dev:web": "pnpm --dir apps/web dev",
-    "build:web": "pnpm --dir apps/web build",
-    "lint:web": "pnpm --dir apps/web lint",
-    "test:api": "uv run --project apps/api pytest apps/api/tests",
-    "lint:api": "uv run --project apps/api ruff check apps/api",
+    "dev:web": "pnpm --dir frontend dev",
+    "build:web": "pnpm --dir frontend build",
+    "lint:web": "pnpm --dir frontend lint",
+    "test:api": "uv run --project backend pytest backend/tests",
+    "lint:api": "uv run --project backend ruff check backend",
+    "test:worker": "uv run --project backend/worker pytest backend/worker/tests",
     "compose:up": "docker compose up --build",
     "compose:down": "docker compose down"
   }

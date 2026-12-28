@@ -17,7 +17,7 @@ Copy `.env.example` to `.env` and configure `DATABASE_URL` when Neon credentials
 ```bash
 pnpm install
 pnpm dev:web
-uv run --project apps/api uvicorn app.main:app --app-dir apps/api --reload
+uv run --project backend uvicorn app.main:app --app-dir backend --reload
 docker compose up --build
 ```
 
