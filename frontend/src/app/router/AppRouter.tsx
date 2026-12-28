@@ -25,6 +25,11 @@ const BotStudioPage = lazy(() =>
     default: BotStudioPage,
   })),
 )
+const AIIntelligencePage = lazy(() =>
+  import("@/features/ai-intelligence/AIIntelligencePage").then(({ AIIntelligencePage }) => ({
+    default: AIIntelligencePage,
+  })),
+)
 
 export function AppRouter() {
   return (
@@ -70,7 +75,14 @@ export function AppRouter() {
               </Suspense>
             }
           />
-          <Route path="/ai-intelligence" element={<WorkspacePlaceholder title="AI Intelligence" />} />
+          <Route
+            path="/ai-intelligence"
+            element={
+              <Suspense fallback={<div className="p-8 text-sm text-[var(--stratiq-muted)]">Loading AI Intelligence…</div>}>
+                <AIIntelligencePage />
+              </Suspense>
+            }
+          />
           <Route path="/strategy-lab" element={<WorkspacePlaceholder title="Strategy Lab" />} />
           <Route path="/analytics" element={<WorkspacePlaceholder title="Analytics" />} />
           <Route path="/trading-journal" element={<WorkspacePlaceholder title="Trading Journal" />} />
