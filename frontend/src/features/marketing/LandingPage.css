@@ -1,27 +1,14 @@
 .landing-page {
-  --page: #0f1115;
-  --surface: #171a1f;
-  --text: #f1f2f4;
-  --muted: #969da8;
-  --subtle: #69717d;
-  --line: #303640;
-  --accent: #7b9cff;
-  --accent-soft: rgba(123, 156, 255, .12);
-  --green: #42c79a;
-  --red: #ef776d;
-}
-
-.landing-page[data-theme="light"] {
-  --page: #f7f8fa;
-  --surface: #fff;
-  --text: #171a20;
-  --muted: #636c79;
-  --subtle: #8a929e;
-  --line: #e1e5eb;
-  --accent: #4268db;
-  --accent-soft: rgba(66, 104, 219, .1);
-  --green: #0d8b69;
-  --red: #d0503f;
+  --page: var(--stratiq-page);
+  --surface: var(--stratiq-surface);
+  --text: var(--stratiq-text);
+  --muted: var(--stratiq-muted);
+  --subtle: var(--stratiq-subtle);
+  --line: var(--stratiq-line);
+  --accent: var(--stratiq-accent);
+  --accent-soft: var(--stratiq-accent-soft);
+  --green: var(--stratiq-green);
+  --red: var(--stratiq-red);
 }
 
 .strategy-chart {

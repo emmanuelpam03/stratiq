@@ -1,18 +1,55 @@
 @import "tailwindcss";
 
 :root {
+  --stratiq-page: #101114;
+  --stratiq-surface: #181a1f;
+  --stratiq-raised: #20232a;
+  --stratiq-text: #f4f5f7;
+  --stratiq-muted: #9ba2ad;
+  --stratiq-subtle: #7f8793;
+  --stratiq-line: #30343d;
+  --stratiq-accent: #829cff;
+  --stratiq-accent-soft: rgba(130, 156, 255, .12);
+  --stratiq-accent-border: rgba(130, 156, 255, .32);
+  --stratiq-button-text: #111827;
+  --stratiq-green: #45c995;
+  --stratiq-green-soft: rgba(69, 201, 149, .12);
+  --stratiq-green-line: rgba(69, 201, 149, .25);
+  --stratiq-red: #ef747b;
   font-family: Manrope, Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #111827;
-  background: #f7f8fa;
+  color: var(--stratiq-text);
+  background: var(--stratiq-page);
+  color-scheme: dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
 :root.dark {
-  color: #f8fafc;
-  background: #090d14;
+  color: var(--stratiq-text);
+  background: var(--stratiq-page);
   color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --stratiq-page: #f4f5f7;
+  --stratiq-surface: #fff;
+  --stratiq-raised: #eef0f4;
+  --stratiq-text: #171a20;
+  --stratiq-muted: #687180;
+  --stratiq-subtle: #7b8492;
+  --stratiq-line: #dfe2e8;
+  --stratiq-accent: #526fe0;
+  --stratiq-accent-soft: rgba(82, 111, 224, .1);
+  --stratiq-accent-border: rgba(82, 111, 224, .32);
+  --stratiq-button-text: #fff;
+  --stratiq-green: #16845c;
+  --stratiq-green-soft: rgba(22, 132, 92, .12);
+  --stratiq-green-line: rgba(22, 132, 92, .25);
+  --stratiq-red: #c84e58;
+  color: var(--stratiq-text);
+  background: var(--stratiq-page);
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }

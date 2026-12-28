@@ -1,6 +1,18 @@
 import { useState, type FormEvent } from "react"
 import { Link, useLocation } from "react-router-dom"
-import { ArrowLeft, ArrowRight, Eye, EyeOff, Moon, Sun, TrendingUp } from "lucide-react"
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Eye,
+  EyeOff,
+  Moon,
+  ShieldCheck,
+  Sparkles,
+  Sun,
+  TrendingUp,
+} from "lucide-react"
 import { useThemeStore } from "@/stores/theme-store"
 import "./AuthPage.css"
 
@@ -16,6 +28,15 @@ const authViews: Record<string, AuthView> = {
   "/onboarding": "onboarding",
 }
 
+const viewDescriptions: Record<AuthView, string> = {
+  signup: "Create a workspace for your trading strategies.",
+  signin: "Welcome back to your Stratiq workspace.",
+  forgot: "We’ll help you get back into your workspace.",
+  reset: "Choose a new password for your account.",
+  verify: "One last step before you get started.",
+  onboarding: "Set up your workspace around the way you trade.",
+}
+
 const getPasswordStrength = (password: string) =>
   [
     password.length > 7,
@@ -25,7 +46,7 @@ const getPasswordStrength = (password: string) =>
   ].filter(Boolean).length
 
 const inputClass =
-  "mt-1.5 min-h-11 w-full rounded-lg border border-[var(--auth-line)] bg-[var(--auth-surface)] px-3 text-sm text-[var(--auth-text)] placeholder:text-[var(--auth-subtle)] focus-visible:border-[var(--auth-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--auth-accent)]"
+  "mt-1.5 min-h-12 w-full rounded-xl border border-[var(--auth-line)] bg-[var(--auth-page)] px-3.5 text-sm text-[var(--auth-text)] transition placeholder:text-[var(--auth-subtle)] focus-visible:border-[var(--auth-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--auth-accent)]"
 const primaryButtonClass =
   "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[var(--auth-accent)] bg-[var(--auth-accent)] px-4 text-sm font-semibold text-[var(--auth-button-text)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--auth-accent)] disabled:cursor-not-allowed disabled:opacity-50"
 const secondaryButtonClass =
@@ -155,44 +176,119 @@ function AuthScreen({ view }: { view: AuthView }) {
 
   return (
     <main
-      className="auth-page min-h-screen bg-[var(--auth-page)] px-5 text-sm leading-[1.55] text-[var(--auth-text)]"
+      className="auth-page relative isolate min-h-screen overflow-hidden bg-[var(--auth-page)] px-5 text-sm leading-[1.55] text-[var(--auth-text)]"
       data-theme={theme}
     >
-      <div className="absolute top-5 right-5">
-        <button
-          className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[var(--auth-line)] px-3 text-xs text-[var(--auth-muted)] transition hover:bg-[var(--auth-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--auth-accent)]"
-          type="button"
-          onClick={toggleTheme}
-          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-        >
-          {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
-          {theme === "dark" ? "Light mode" : "Dark mode"}
-        </button>
-      </div>
-
-      <section className="mx-auto grid w-full max-w-[420px] content-center gap-4 py-[6vh]">
+      <header className="relative z-10 mx-auto flex h-[76px] w-full max-w-[1440px] items-center justify-between border-b border-[var(--auth-line)]">
         <Link
-          className="mb-2 inline-flex w-fit items-center gap-2.5 font-bold tracking-[.08em] text-[var(--auth-text)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--auth-accent)]"
+          className="inline-flex items-center gap-2.5 font-bold tracking-[.08em] text-[var(--auth-text)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--auth-accent)]"
           to="/"
         >
-          <span className="grid size-8 place-items-center rounded-lg border border-[rgba(123,156,255,.32)] bg-[var(--auth-accent-soft)] text-[var(--auth-accent)]">
+          <span className="grid size-8 place-items-center rounded-lg border border-[var(--auth-accent-border)] bg-[var(--auth-accent-soft)] text-[var(--auth-accent)]">
             <TrendingUp size={19} />
           </span>
           STRATIQ
         </Link>
-
-        <div>
-          <h1 className="mb-1 text-[25px] leading-tight font-semibold tracking-[-.03em]">{title}</h1>
-          {view === "signup" && (
-            <p className="mt-2 mb-0 text-sm text-[var(--auth-muted)]">Create a workspace for your trading strategies.</p>
-          )}
-          {view === "signin" && (
-            <p className="mt-2 mb-0 text-sm text-[var(--auth-muted)]">Welcome back to your Stratiq workspace.</p>
-          )}
+        <div className="flex items-center gap-3">
+          <button
+            className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[var(--auth-line)] px-3 text-xs text-[var(--auth-muted)] transition hover:bg-[var(--auth-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--auth-accent)]"
+            type="button"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+          >
+            {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
+            {theme === "dark" ? "Light mode" : "Dark mode"}
+          </button>
+          <Link className="hidden text-xs text-[var(--auth-muted)] hover:text-[var(--auth-text)] sm:block" to="/">Back to site</Link>
         </div>
+      </header>
+
+      <section className="relative z-10 mx-auto grid w-full max-w-[1440px] flex-1 content-center gap-12 py-12 lg:grid-cols-[minmax(0,1fr)_minmax(440px,.92fr)] lg:gap-16 lg:py-16">
+        <aside className="hidden max-w-[620px] flex-col justify-center gap-8 lg:flex">
+          <div>
+            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--auth-line)] bg-[var(--auth-surface)] px-3 py-1.5 text-[10px] font-semibold tracking-[.13em] text-[var(--auth-accent)]">
+              <Sparkles size={13} /> BUILT FOR DELIBERATE TRADING
+            </p>
+            <h2 className="max-w-[600px] text-[clamp(42px,4.6vw,62px)] leading-[1.04] font-semibold tracking-[-.055em]">
+              Make your next move <span className="text-[var(--auth-accent)]">with clarity.</span>
+            </h2>
+            <p className="mt-5 max-w-[510px] text-base leading-7 text-[var(--auth-muted)]">
+              Build your rules, test them first, and stay in control of every decision along the way.
+            </p>
+          </div>
+
+          <div className="max-w-[550px] rounded-2xl border border-[var(--auth-line)] bg-[var(--auth-surface)] p-5 shadow-[0_24px_70px_rgba(0,0,0,.2)]">
+            <div className="mb-5 flex items-center justify-between gap-4">
+              <div>
+                <p className="mb-1 text-[9px] font-bold tracking-[.15em] text-[var(--auth-subtle)]">STRATEGY BUILDER</p>
+                <p className="m-0 text-sm font-semibold">A clear plan, before a trade.</p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--auth-line)] px-2.5 py-1 text-[9px] font-semibold text-[var(--auth-muted)]">
+                <span className="size-1.5 rounded-full bg-[var(--auth-accent)]" /> SAMPLE
+              </span>
+            </div>
+            <div className="grid gap-2">
+              <div className="flex items-center gap-3 rounded-xl border border-[var(--auth-line)] bg-[var(--auth-page)] p-3.5">
+                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--auth-accent-soft)] text-[10px] font-bold text-[var(--auth-accent)]">IF</span>
+                <span><small className="block text-[9px] font-semibold tracking-[.1em] text-[var(--auth-subtle)]">ENTRY CONDITION</small><b className="mt-0.5 block text-xs font-medium">RSI (14) is below 30</b></span>
+              </div>
+              <div className="ml-7 flex h-4 items-center border-l border-dashed border-[var(--auth-accent)] pl-3 text-[9px] font-semibold tracking-[.1em] text-[var(--auth-accent)]">AND</div>
+              <div className="flex items-center gap-3 rounded-xl border border-[var(--auth-line)] bg-[var(--auth-page)] p-3.5">
+                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--auth-accent-soft)] text-[10px] font-bold text-[var(--auth-accent)]">IF</span>
+                <span><small className="block text-[9px] font-semibold tracking-[.1em] text-[var(--auth-subtle)]">TREND FILTER</small><b className="mt-0.5 block text-xs font-medium">Price is above EMA (200)</b></span>
+              </div>
+              <div className="ml-7 flex h-4 items-center border-l border-dashed border-[var(--auth-accent)] pl-3"><ArrowDown size={13} className="text-[var(--auth-accent)]" /></div>
+              <div className="flex items-center gap-3 rounded-xl border border-[var(--auth-green-line)] bg-[var(--auth-green-soft)] p-3.5">
+                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--auth-green-soft)] text-[var(--auth-green)]"><TrendingUp size={16} /></span>
+                <span><small className="block text-[9px] font-semibold tracking-[.1em] text-[var(--auth-green)]">THEN</small><b className="mt-0.5 block text-xs font-medium">Open a buy position</b></span>
+              </div>
+            </div>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--auth-line)] pt-4 text-[10px] text-[var(--auth-muted)]">
+              <span className="inline-flex items-center gap-1.5"><Check size={13} className="text-[var(--auth-accent)]" /> Risk rules stay visible</span>
+              <span>Illustrative strategy logic</span>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-[11px] text-[var(--auth-muted)]">
+            <span className="inline-flex items-center gap-2"><Check size={14} className="text-[var(--auth-accent)]" /> Test before going live</span>
+            <span className="inline-flex items-center gap-2"><Check size={14} className="text-[var(--auth-accent)]" /> Set limits that fit you</span>
+          </div>
+        </aside>
+
+        <div className="w-full max-w-[520px] justify-self-center rounded-2xl border border-[var(--auth-line)] bg-[var(--auth-surface)] p-6 shadow-[0_24px_80px_rgba(0,0,0,.28)] sm:p-8">
+          <div className="mb-6 flex items-start justify-between gap-4">
+            <div>
+              <p className="mb-2 inline-flex items-center gap-1.5 text-[9px] font-bold tracking-[.14em] text-[var(--auth-accent)]">
+                <ShieldCheck size={13} /> STRATIQ ACCOUNT
+              </p>
+              <h1 className="mb-1 text-[27px] leading-tight font-semibold tracking-[-.04em]">{title}</h1>
+              <p className="m-0 mt-2 text-sm leading-6 text-[var(--auth-muted)]">{viewDescriptions[view]}</p>
+            </div>
+            <span className="mt-1 hidden size-10 shrink-0 place-items-center rounded-xl border border-[var(--auth-line)] bg-[var(--auth-page)] text-[var(--auth-accent)] sm:grid">
+              <ShieldCheck size={19} />
+            </span>
+          </div>
+
+          {(view === "signup" || view === "signin") && (
+            <div className="mb-5 grid grid-cols-2 rounded-xl border border-[var(--auth-line)] bg-[var(--auth-page)] p-1">
+              <Link
+                className={`rounded-lg py-2 text-center text-xs font-semibold transition ${view === "signin" ? "bg-[var(--auth-surface)] text-[var(--auth-text)] shadow-sm" : "text-[var(--auth-muted)] hover:text-[var(--auth-text)]"}`}
+                to="/signin"
+                aria-current={view === "signin" ? "page" : undefined}
+              >
+                Sign in
+              </Link>
+              <Link
+                className={`rounded-lg py-2 text-center text-xs font-semibold transition ${view === "signup" ? "bg-[var(--auth-surface)] text-[var(--auth-text)] shadow-sm" : "text-[var(--auth-muted)] hover:text-[var(--auth-text)]"}`}
+                to="/signup"
+                aria-current={view === "signup" ? "page" : undefined}
+              >
+                Create account
+              </Link>
+            </div>
+          )}
 
         {view === "signup" && (
-          <form className="grid gap-3" onSubmit={handleSubmit}>
+          <form className="grid gap-4" onSubmit={handleSubmit}>
             <label className="block text-sm font-medium" htmlFor="full-name">
               Full name
               <input className={inputClass} id="full-name" name="name" autoComplete="name" required value={fullName} onChange={(event) => { setFullName(event.target.value); clearNotice() }} />
@@ -225,7 +321,7 @@ function AuthScreen({ view }: { view: AuthView }) {
         )}
 
         {view === "signin" && (
-          <form className="grid gap-3" onSubmit={handleSubmit}>
+          <form className="grid gap-4" onSubmit={handleSubmit}>
             <label className="block text-sm font-medium" htmlFor="signin-email">
               Email address
               <input className={inputClass} id="signin-email" name="email" type="email" autoComplete="email" required value={email} onChange={(event) => { setEmail(event.target.value); clearNotice() }} />
@@ -247,7 +343,7 @@ function AuthScreen({ view }: { view: AuthView }) {
         )}
 
         {view === "forgot" && (
-          <form className="grid gap-3" onSubmit={handleSubmit}>
+          <form className="grid gap-4" onSubmit={handleSubmit}>
             <p className="m-0 mb-1 text-sm text-[var(--auth-muted)]">Enter the email address associated with your account. We’ll send a reset link if the service is available.</p>
             <label className="block text-sm font-medium" htmlFor="reset-email">
               Email address
@@ -259,7 +355,7 @@ function AuthScreen({ view }: { view: AuthView }) {
         )}
 
         {view === "reset" && (
-          <form className="grid gap-3" onSubmit={handleSubmit}>
+          <form className="grid gap-4" onSubmit={handleSubmit}>
             <p className="m-0 mb-1 text-sm text-[var(--auth-muted)]">Choose a new password for your Stratiq account.</p>
             <div>
               <PasswordField id="new-password" label="New password" value={password} onChange={(value) => { setPassword(value); clearNotice() }} autoComplete="new-password" />
@@ -349,14 +445,20 @@ function AuthScreen({ view }: { view: AuthView }) {
         )}
 
         {notice && view !== "onboarding" && (
-          <p className={`m-0 text-xs ${notice.type === "error" ? "text-[var(--auth-error)]" : "text-[var(--auth-accent)]"}`} role="status" aria-live="polite">
+          <p className={`m-0 rounded-xl border px-3 py-2.5 text-xs leading-5 ${notice.type === "error" ? "border-[var(--auth-error)]/30 bg-[var(--auth-error)]/5 text-[var(--auth-error)]" : "border-[var(--auth-accent)]/30 bg-[var(--auth-accent-soft)] text-[var(--auth-accent)]"}`} role="status" aria-live="polite">
             {notice.message}
           </p>
         )}
-        <p className="m-0 border-t border-[var(--auth-line)] pt-3 text-xs leading-5 text-[var(--auth-subtle)]">
-          Prototype only: authentication is not connected. Do not enter a real password; credentials are not sent or saved.
-        </p>
+          <div className="mt-1 flex items-start gap-2.5 rounded-xl border border-[var(--auth-line)] bg-[var(--auth-page)] px-3 py-3 text-[11px] leading-5 text-[var(--auth-muted)]">
+            <ShieldCheck size={15} className="mt-0.5 shrink-0 text-[var(--auth-accent)]" />
+            <p className="m-0">Prototype only: authentication is not connected. Do not enter a real password; credentials are not sent or saved.</p>
+          </div>
+          </div>
       </section>
+      <footer className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-2 border-t border-[var(--auth-line)] py-4 text-[10px] text-[var(--auth-subtle)]">
+        <span>© 2026 Stratiq</span>
+        <span>Trading involves risk. Simulated performance is not a guarantee of future results.</span>
+      </footer>
     </main>
   )
 }

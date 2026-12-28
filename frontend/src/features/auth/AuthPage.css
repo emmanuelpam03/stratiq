@@ -1,25 +1,16 @@
 .auth-page {
-  --auth-page: #0f1115;
-  --auth-surface: #171a1f;
-  --auth-text: #f1f2f4;
-  --auth-muted: #969da8;
-  --auth-subtle: #69717d;
-  --auth-line: #303640;
-  --auth-accent: #7b9cff;
-  --auth-accent-soft: rgba(123, 156, 255, .12);
-  --auth-button-text: #0d111a;
-  --auth-error: #ef776d;
-}
-
-.auth-page[data-theme="light"] {
-  --auth-page: #f7f8fa;
-  --auth-surface: #fff;
-  --auth-text: #171a20;
-  --auth-muted: #636c79;
-  --auth-subtle: #8a929e;
-  --auth-line: #e1e5eb;
-  --auth-accent: #4268db;
-  --auth-accent-soft: rgba(66, 104, 219, .1);
-  --auth-button-text: #fff;
-  --auth-error: #d0503f;
+  --auth-page: var(--stratiq-page);
+  --auth-surface: var(--stratiq-surface);
+  --auth-text: var(--stratiq-text);
+  --auth-muted: var(--stratiq-muted);
+  --auth-subtle: var(--stratiq-subtle);
+  --auth-line: var(--stratiq-line);
+  --auth-accent: var(--stratiq-accent);
+  --auth-accent-soft: var(--stratiq-accent-soft);
+  --auth-accent-border: var(--stratiq-accent-border);
+  --auth-button-text: var(--stratiq-button-text);
+  --auth-green: var(--stratiq-green);
+  --auth-green-soft: var(--stratiq-green-soft);
+  --auth-green-line: var(--stratiq-green-line);
+  --auth-error: var(--stratiq-red);
 }

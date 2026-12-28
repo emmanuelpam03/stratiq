@@ -209,7 +209,7 @@ export function LandingPage() {
             href="#top"
             aria-label="Stratiq home"
           >
-            <span className="grid size-[31px] place-items-center rounded-[9px] border border-[rgba(123,156,255,.32)] bg-[var(--accent-soft)] text-[var(--accent)]" aria-hidden="true">
+            <span className="grid size-[31px] place-items-center rounded-[9px] border border-[var(--stratiq-accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]" aria-hidden="true">
               <TrendingUp size={20} strokeWidth={2.4} />
             </span>
             <span className="max-[380px]:text-sm">STRATIQ</span>

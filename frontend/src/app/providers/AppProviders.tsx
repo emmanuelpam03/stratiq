@@ -11,6 +11,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark")
+    document.documentElement.dataset.theme = theme
   }, [theme])
 
   return (

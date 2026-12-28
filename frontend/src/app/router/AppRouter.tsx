@@ -1,8 +1,15 @@
+import { lazy, Suspense } from "react"
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom"
 import { AppLayout } from "@/app/layouts/AppLayout"
 import { LandingPage } from "@/features/marketing/LandingPage"
-import { DashboardPage } from "@/features/dashboard/DashboardPage"
+import { WorkspacePlaceholder } from "@/features/dashboard/WorkspacePlaceholder"
 import { AuthPage } from "@/features/auth/AuthPage"
+
+const DashboardPage = lazy(() =>
+  import("@/features/dashboard/DashboardPage").then(({ DashboardPage }) => ({
+    default: DashboardPage,
+  })),
+)
 
 export function AppRouter() {
   return (
@@ -16,8 +23,24 @@ export function AppRouter() {
         <Route path="/verify" element={<AuthPage />} />
         <Route path="/onboarding" element={<AuthPage />} />
         <Route element={<AppLayout />}>
-          <Route path="/dashboard" element={<DashboardPage />} />
-          <Route path="/accounts" element={<DashboardPage />} />
+          <Route
+            path="/dashboard"
+            element={
+              <Suspense fallback={<div className="p-8 text-sm text-[var(--stratiq-muted)]">Loading dashboard…</div>}>
+                <DashboardPage />
+              </Suspense>
+            }
+          />
+          <Route path="/accounts" element={<WorkspacePlaceholder title="Accounts" />} />
+          <Route path="/my-bots" element={<WorkspacePlaceholder title="My Bots" />} />
+          <Route path="/bot-studio" element={<WorkspacePlaceholder title="Bot Studio" />} />
+          <Route path="/ai-intelligence" element={<WorkspacePlaceholder title="AI Intelligence" />} />
+          <Route path="/strategy-lab" element={<WorkspacePlaceholder title="Strategy Lab" />} />
+          <Route path="/analytics" element={<WorkspacePlaceholder title="Analytics" />} />
+          <Route path="/trading-journal" element={<WorkspacePlaceholder title="Trading Journal" />} />
+          <Route path="/notifications" element={<WorkspacePlaceholder title="Notifications" />} />
+          <Route path="/settings" element={<WorkspacePlaceholder title="Settings" />} />
+          <Route path="/help-support" element={<WorkspacePlaceholder title="Help & Support" />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
