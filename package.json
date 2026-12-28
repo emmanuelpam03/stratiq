@@ -1,0 +1,14 @@
+{
+  "name": "stratiq",
+  "private": true,
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "dev:web": "pnpm --dir apps/web dev",
+    "build:web": "pnpm --dir apps/web build",
+    "lint:web": "pnpm --dir apps/web lint",
+    "test:api": "uv run --project apps/api pytest apps/api/tests",
+    "lint:api": "uv run --project apps/api ruff check apps/api",
+    "compose:up": "docker compose up --build",
+    "compose:down": "docker compose down"
+  }
+}

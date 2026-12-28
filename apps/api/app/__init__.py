@@ -1,0 +1,1 @@
+"""STRATIQ API application."""
