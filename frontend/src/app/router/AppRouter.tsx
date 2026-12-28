@@ -30,6 +30,16 @@ const AIIntelligencePage = lazy(() =>
     default: AIIntelligencePage,
   })),
 )
+const StrategyLabPage = lazy(() =>
+  import("@/features/strategy-lab/StrategyLabPage").then(({ StrategyLabPage }) => ({
+    default: StrategyLabPage,
+  })),
+)
+const AnalyticsPage = lazy(() =>
+  import("@/features/analytics/AnalyticsPage").then(({ AnalyticsPage }) => ({
+    default: AnalyticsPage,
+  })),
+)
 
 export function AppRouter() {
   return (
@@ -83,8 +93,22 @@ export function AppRouter() {
               </Suspense>
             }
           />
-          <Route path="/strategy-lab" element={<WorkspacePlaceholder title="Strategy Lab" />} />
-          <Route path="/analytics" element={<WorkspacePlaceholder title="Analytics" />} />
+          <Route
+            path="/strategy-lab"
+            element={
+              <Suspense fallback={<div className="p-8 text-sm text-[var(--stratiq-muted)]">Loading Strategy Lab…</div>}>
+                <StrategyLabPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/analytics"
+            element={
+              <Suspense fallback={<div className="p-8 text-sm text-[var(--stratiq-muted)]">Loading analytics…</div>}>
+                <AnalyticsPage />
+              </Suspense>
+            }
+          />
           <Route path="/trading-journal" element={<WorkspacePlaceholder title="Trading Journal" />} />
           <Route path="/notifications" element={<WorkspacePlaceholder title="Notifications" />} />
           <Route path="/settings" element={<WorkspacePlaceholder title="Settings" />} />
