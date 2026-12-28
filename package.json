@@ -3,6 +3,7 @@
   "private": true,
   "packageManager": "pnpm@12.23.0",
   "scripts": {
+    "dev": "pnpm --dir frontend dev",
     "dev:web": "pnpm --dir frontend dev",
     "build:web": "pnpm --dir frontend build",
     "lint:web": "pnpm --dir frontend lint",
