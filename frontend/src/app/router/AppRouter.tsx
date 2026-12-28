@@ -10,6 +10,16 @@ const DashboardPage = lazy(() =>
     default: DashboardPage,
   })),
 )
+const AccountsPage = lazy(() =>
+  import("@/features/accounts/AccountsPage").then(({ AccountsPage }) => ({
+    default: AccountsPage,
+  })),
+)
+const MyBotsPage = lazy(() =>
+  import("@/features/bots/MyBotsPage").then(({ MyBotsPage }) => ({
+    default: MyBotsPage,
+  })),
+)
 
 export function AppRouter() {
   return (
@@ -31,8 +41,22 @@ export function AppRouter() {
               </Suspense>
             }
           />
-          <Route path="/accounts" element={<WorkspacePlaceholder title="Accounts" />} />
-          <Route path="/my-bots" element={<WorkspacePlaceholder title="My Bots" />} />
+          <Route
+            path="/accounts"
+            element={
+              <Suspense fallback={<div className="p-8 text-sm text-[var(--stratiq-muted)]">Loading accounts…</div>}>
+                <AccountsPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/my-bots"
+            element={
+              <Suspense fallback={<div className="p-8 text-sm text-[var(--stratiq-muted)]">Loading bots…</div>}>
+                <MyBotsPage />
+              </Suspense>
+            }
+          />
           <Route path="/bot-studio" element={<WorkspacePlaceholder title="Bot Studio" />} />
           <Route path="/ai-intelligence" element={<WorkspacePlaceholder title="AI Intelligence" />} />
           <Route path="/strategy-lab" element={<WorkspacePlaceholder title="Strategy Lab" />} />
