@@ -18,6 +18,7 @@ import {
   X,
 } from "lucide-react"
 import { useThemeStore } from "@/stores/theme-store"
+import { useNotificationsStore } from "@/features/notifications/notifications-store"
 
 const navigationGroups = [
   {
@@ -54,6 +55,7 @@ const pageLabels = Object.fromEntries(
 
 export function AppLayout() {
   const { theme, toggleTheme } = useThemeStore()
+  const unreadNotifications = useNotificationsStore((state) => state.unreadCount)
   const location = useLocation()
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const currentPage = pageLabels[location.pathname] ?? "Dashboard"
@@ -103,7 +105,15 @@ export function AppLayout() {
                     to={to}
                   >
                     <Icon size={16} strokeWidth={1.8} />
-                    {itemLabel}
+                    <span className="min-w-0 flex-1">{itemLabel}</span>
+                    {to === "/notifications" && unreadNotifications > 0 && (
+                      <span
+                        aria-label={`${unreadNotifications} unread notifications`}
+                        className="min-w-5 rounded-full bg-[var(--stratiq-accent)] px-1.5 py-0.5 text-center text-[9px] font-bold leading-4 text-[var(--stratiq-button-text)]"
+                      >
+                        {unreadNotifications}
+                      </span>
+                    )}
                   </NavLink>
                 ))}
               </div>

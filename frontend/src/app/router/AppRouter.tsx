@@ -40,6 +40,21 @@ const AnalyticsPage = lazy(() =>
     default: AnalyticsPage,
   })),
 )
+const TradingJournalPage = lazy(() =>
+  import("@/features/trading-journal/TradingJournalPage").then(({ TradingJournalPage }) => ({
+    default: TradingJournalPage,
+  })),
+)
+const NotificationsPage = lazy(() =>
+  import("@/features/notifications/NotificationsPage").then(({ NotificationsPage }) => ({
+    default: NotificationsPage,
+  })),
+)
+const SettingsPage = lazy(() =>
+  import("@/features/settings/SettingsPage").then(({ SettingsPage }) => ({
+    default: SettingsPage,
+  })),
+)
 
 export function AppRouter() {
   return (
@@ -109,9 +124,30 @@ export function AppRouter() {
               </Suspense>
             }
           />
-          <Route path="/trading-journal" element={<WorkspacePlaceholder title="Trading Journal" />} />
-          <Route path="/notifications" element={<WorkspacePlaceholder title="Notifications" />} />
-          <Route path="/settings" element={<WorkspacePlaceholder title="Settings" />} />
+          <Route
+            path="/trading-journal"
+            element={
+              <Suspense fallback={<div className="p-8 text-sm text-[var(--stratiq-muted)]">Loading Trading Journal…</div>}>
+                <TradingJournalPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/notifications"
+            element={
+              <Suspense fallback={<div className="p-8 text-sm text-[var(--stratiq-muted)]">Loading notifications…</div>}>
+                <NotificationsPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/settings"
+            element={
+              <Suspense fallback={<div className="p-8 text-sm text-[var(--stratiq-muted)]">Loading settings…</div>}>
+                <SettingsPage />
+              </Suspense>
+            }
+          />
           <Route path="/help-support" element={<WorkspacePlaceholder title="Help & Support" />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
