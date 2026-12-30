@@ -8,4 +8,6 @@ __pycache__/
 node_modules/
 dist/
 coverage/
+backend/data/*
+!backend/data/.gitkeep
 .DS_Store
