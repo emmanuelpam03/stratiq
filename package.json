@@ -8,8 +8,8 @@
     "build:web": "pnpm --dir frontend build",
     "lint:web": "pnpm --dir frontend lint",
     "test:api": "uv run --project backend pytest backend/tests",
-    "lint:api": "uv run --project backend ruff check backend",
-    "test:worker": "uv run --project backend/worker pytest backend/worker/tests",
+    "lint:api": "uv run --project backend ruff check backend/src backend/tests",
+    "test:worker": "uv run --project backend pytest backend/tests/worker",
     "compose:up": "docker compose up --build",
     "compose:down": "docker compose down"
   }

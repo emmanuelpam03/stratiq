@@ -257,10 +257,10 @@ export function LandingPage() {
         <main id="top">
           <section className="grid min-h-[590px] grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] items-center gap-[clamp(38px,6vw,78px)] border-b border-[var(--line)] px-[clamp(24px,5.2vw,64px)] pt-[70px] pb-[76px] max-[900px]:min-h-0 max-[900px]:gap-7 max-[900px]:pt-[62px] max-[900px]:pb-16 max-[680px]:grid-cols-1 max-[680px]:gap-[35px] max-[680px]:px-5 max-[680px]:pt-[57px] max-[680px]:pb-12 max-[380px]:px-[14px]">
             <div className="pb-1">
-              <p className="m-0 flex items-center gap-2 text-[10px] leading-[1.5] font-bold tracking-[.15em] text-[var(--accent)]">
+              {/* <p className="m-0 flex items-center gap-2 text-[10px] leading-[1.5] font-bold tracking-[.15em] text-[var(--accent)]">
                 <span className="size-1.5 rounded-full bg-[var(--accent)] shadow-[0_0_12px_var(--accent)]" />
                 AUTOMATED TRADING, ON YOUR TERMS
-              </p>
+              </p> */}
               <h1 className="mt-5 mb-[18px] max-w-[510px] text-[clamp(42px,5vw,61px)] leading-[1.09] font-semibold tracking-[-.055em] max-[900px]:text-[clamp(38px,5.4vw,50px)] max-[680px]:mt-[17px] max-[680px]:text-[clamp(40px,10vw,54px)]">
                 Your strategy,<br className="max-[680px]:hidden" /> running around the clock.
               </h1>

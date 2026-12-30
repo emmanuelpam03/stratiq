@@ -16,8 +16,7 @@ STRATIQ is a cloud-based trading automation platform foundation. The initial mil
 
 ```text
 frontend/          React frontend
-backend/           FastAPI API and database infrastructure
-backend/worker/    Separate Redis worker process
+backend/           FastAPI API, database infrastructure, and worker foundation
 infrastructure/    Docker and infrastructure assets
 docs/              Architecture and setup documentation
 ```

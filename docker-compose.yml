@@ -19,18 +19,26 @@ services:
     ports:
       - "8000:8000"
     environment:
+      APP_ENV: ${APP_ENV:-development}
       DATABASE_URL: ${DATABASE_URL:-}
       REDIS_URL: redis://redis:6379/0
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
     depends_on:
       redis:
         condition: service_healthy
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
 
   worker:
     build:
       context: .
       dockerfile: backend/Dockerfile
-    command: ["uv", "run", "--project", "backend/worker", "stratiq-worker"]
+    command: ["uv", "run", "--project", "backend", "stratiq-worker"]
     environment:
       REDIS_URL: redis://redis:6379/0
     depends_on:

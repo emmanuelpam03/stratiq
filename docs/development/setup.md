@@ -17,8 +17,15 @@ Copy `.env.example` to `.env` and configure `DATABASE_URL` when Neon credentials
 ```bash
 pnpm install
 pnpm dev:web
-uv run --project backend uvicorn app.main:app --app-dir backend --reload
+uv run --project backend uvicorn main:app --app-dir backend/src --reload
 docker compose up --build
 ```
 
 API documentation is available at `http://localhost:8000/docs`.
+
+The backend uses `backend/src` as its Python source root. Database migrations are
+managed with Alembic:
+
+```bash
+uv run --project backend alembic -c backend/alembic.ini upgrade head
+```

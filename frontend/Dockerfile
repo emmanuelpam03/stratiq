@@ -1,10 +1,10 @@
 FROM node:24-alpine AS development
 WORKDIR /app
 RUN corepack enable && corepack prepare pnpm@12.23.0 --activate
-COPY package.json pnpm-workspace.yaml ./
+COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 COPY frontend/package.json frontend/package.json
 RUN pnpm install --frozen-lockfile
-COPY frontend frontend
+COPY frontend ./frontend
 EXPOSE 5173
 CMD ["pnpm", "--dir", "frontend", "dev", "--host", "0.0.0.0"]
 
