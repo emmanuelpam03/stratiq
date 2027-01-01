@@ -184,7 +184,7 @@ export function AppLayout() {
           <Link className={buttonClass} to="/help-support" aria-label="Help">?</Link>
           <button className={buttonClass} type="button" aria-label="Account menu" onClick={() => setAccountOpen(true)}>EM</button>
         </header>
-        <main className="mx-auto grid w-full max-w-[1600px] content-start gap-[18px] px-4 py-6 sm:px-6">
+        <main className="mx-auto grid w-full max-w-[1600px] content-start gap-4 px-4 py-6 sm:px-6">
           <div>
             <h1 className="m-0 text-[25px] font-bold tracking-[-.025em]">{currentPage}</h1>
             <span className="text-[13px] text-[var(--stratiq-muted)]">Prototype with sample data. No live broker connection.</span>

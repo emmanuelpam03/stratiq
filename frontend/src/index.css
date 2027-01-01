@@ -23,6 +23,8 @@
 }
 
 :root {
+  --stratiq-font-body: "DM Sans", "Segoe UI", sans-serif;
+  --stratiq-font-heading: "Manrope", "DM Sans", sans-serif;
   --stratiq-page: #101114;
   --stratiq-surface: #181a1f;
   --stratiq-raised: #20232a;
@@ -41,7 +43,7 @@
   --stratiq-red-soft: rgba(239, 116, 123, .12);
   --stratiq-amber: #e5b45e;
   --stratiq-amber-soft: rgba(229, 180, 94, .12);
-  font-family: Manrope, Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--stratiq-font-body);
   color: var(--stratiq-text);
   background: var(--stratiq-page);
   color-scheme: dark;
@@ -82,9 +84,81 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 16px; }
-body { margin: 0; min-width: 320px; min-height: 100vh; }
-button, a { font: inherit; }
+body { margin: 0; min-width: 320px; min-height: 100vh; font-family: var(--stratiq-font-body); }
+button, a, input, select, textarea { font: inherit; }
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--stratiq-font-heading);
+  text-wrap: balance;
+}
+h1 {
+  letter-spacing: -.035em;
+  font-weight: 750;
+}
+h2, h3, h4 {
+  letter-spacing: -.018em;
+}
+body {
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+button, [role="button"], a, input, select, textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+button, [role="button"] {
+  transition-duration: 150ms;
+}
+table {
+  font-variant-numeric: tabular-nums;
+}
+.landing-page,
+.auth-page {
+  font-family: var(--stratiq-font-body);
+}
+.landing-page h1,
+.landing-page h2,
+.landing-page h3,
+.auth-page h1,
+.auth-page h2,
+.auth-page h3 {
+  font-family: var(--stratiq-font-heading);
+}
+input,
+select,
+textarea {
+  font-size: 13px;
+}
+article,
+section {
+  scroll-margin-top: 80px;
+}
+::selection {
+  background: var(--stratiq-accent-soft);
+  color: var(--stratiq-text);
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--stratiq-line);
+  background-clip: padding-box;
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+}
+
+@media (max-width: 640px) {
+  h1 {
+    letter-spacing: -.03em;
+  }
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }

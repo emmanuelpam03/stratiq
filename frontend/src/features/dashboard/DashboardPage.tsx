@@ -11,10 +11,6 @@ export function DashboardPage() {
 
   return (
     <>
-      <div>
-        <h1 className="m-0 text-[25px] leading-tight font-bold tracking-[-.025em]">Dashboard</h1>
-        <p className="mt-1 mb-0 text-[13px] text-[var(--stratiq-muted)]">Prototype with sample data. No live broker connection.</p>
-      </div>
       <div className="flex flex-wrap items-center gap-2">
         <SelectField label="Account" options={accounts.map((account) => `${account.name} (${account.env})`)} />
         <SelectField label="Period" options={["This month", "Last month"]} />
