@@ -1,5 +1,27 @@
 @import "tailwindcss";
 
+.setting-button {
+  min-height: 36px;
+  border: 1px solid var(--stratiq-line);
+  border-radius: 8px;
+  background: var(--stratiq-surface);
+  color: var(--stratiq-text);
+  padding: 8px 12px;
+  font-size: 10px;
+  font-weight: 600;
+  transition: border-color .15s, background-color .15s;
+}
+
+.setting-button:not(:disabled):hover {
+  border-color: var(--stratiq-accent-border);
+  background: var(--stratiq-raised);
+}
+
+.setting-button:disabled {
+  cursor: default;
+  opacity: .55;
+}
+
 :root {
   --stratiq-page: #101114;
   --stratiq-surface: #181a1f;

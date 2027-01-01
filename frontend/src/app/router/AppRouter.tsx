@@ -2,7 +2,6 @@ import { lazy, Suspense } from "react"
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom"
 import { AppLayout } from "@/app/layouts/AppLayout"
 import { LandingPage } from "@/features/marketing/LandingPage"
-import { WorkspacePlaceholder } from "@/features/dashboard/WorkspacePlaceholder"
 import { AuthPage } from "@/features/auth/AuthPage"
 
 const DashboardPage = lazy(() =>
@@ -15,9 +14,19 @@ const AccountsPage = lazy(() =>
     default: AccountsPage,
   })),
 )
+const AccountDetailPage = lazy(() =>
+  import("@/features/accounts/AccountDetailPage").then(({ AccountDetailPage }) => ({
+    default: AccountDetailPage,
+  })),
+)
 const MyBotsPage = lazy(() =>
   import("@/features/bots/MyBotsPage").then(({ MyBotsPage }) => ({
     default: MyBotsPage,
+  })),
+)
+const BotDetailPage = lazy(() =>
+  import("@/features/bots/BotDetailPage").then(({ BotDetailPage }) => ({
+    default: BotDetailPage,
   })),
 )
 const BotStudioPage = lazy(() =>
@@ -55,6 +64,11 @@ const SettingsPage = lazy(() =>
     default: SettingsPage,
   })),
 )
+const HelpSupportPage = lazy(() =>
+  import("@/features/help-support/HelpSupportPage").then(({ HelpSupportPage }) => ({
+    default: HelpSupportPage,
+  })),
+)
 
 export function AppRouter() {
   return (
@@ -85,10 +99,26 @@ export function AppRouter() {
             }
           />
           <Route
+            path="/accounts/:accountId"
+            element={
+              <Suspense fallback={<div className="p-8 text-sm text-[var(--stratiq-muted)]">Loading account…</div>}>
+                <AccountDetailPage />
+              </Suspense>
+            }
+          />
+          <Route
             path="/my-bots"
             element={
               <Suspense fallback={<div className="p-8 text-sm text-[var(--stratiq-muted)]">Loading bots…</div>}>
                 <MyBotsPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/my-bots/:botId"
+            element={
+              <Suspense fallback={<div className="p-8 text-sm text-[var(--stratiq-muted)]">Loading bot…</div>}>
+                <BotDetailPage />
               </Suspense>
             }
           />
@@ -148,7 +178,14 @@ export function AppRouter() {
               </Suspense>
             }
           />
-          <Route path="/help-support" element={<WorkspacePlaceholder title="Help & Support" />} />
+          <Route
+            path="/help-support"
+            element={
+              <Suspense fallback={<div className="p-8 text-sm text-[var(--stratiq-muted)]">Loading help centre…</div>}>
+                <HelpSupportPage />
+              </Suspense>
+            }
+          />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
