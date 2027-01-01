@@ -260,7 +260,7 @@ function AuthScreen({ view }: { view: AuthView }) {
               <p className="mb-2 inline-flex items-center gap-1.5 text-[9px] font-bold tracking-[.14em] text-[var(--auth-accent)]">
                 <ShieldCheck size={13} /> STRATIQ ACCOUNT
               </p>
-              <h1 className="mb-1 text-[27px] leading-tight font-semibold tracking-[-.04em]">{title}</h1>
+              <h1 className="mb-1 text-[30px] leading-tight font-semibold tracking-[-.04em]">{title}</h1>
               <p className="m-0 mt-2 text-sm leading-6 text-[var(--auth-muted)]">{viewDescriptions[view]}</p>
             </div>
             <span className="mt-1 hidden size-10 shrink-0 place-items-center rounded-xl border border-[var(--auth-line)] bg-[var(--auth-page)] text-[var(--auth-accent)] sm:grid">

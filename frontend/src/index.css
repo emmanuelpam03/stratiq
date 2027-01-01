@@ -129,6 +129,83 @@ select,
 textarea {
   font-size: 13px;
 }
+.workspace-main {
+  font-size: 15px;
+}
+.workspace-app select,
+.workspace-app input,
+.workspace-app textarea {
+  min-height: 42px !important;
+  border-radius: 10px !important;
+  font-size: 14px !important;
+}
+.workspace-app button,
+.workspace-app [role="button"] {
+  min-height: 42px !important;
+  border-radius: 10px !important;
+  font-size: 14px !important;
+}
+.workspace-main button,
+.workspace-main [role="button"],
+.auth-page button,
+.auth-page [role="button"],
+.landing-page button,
+.landing-page [role="button"] {
+  min-height: 42px !important;
+  border-radius: 10px !important;
+  font-size: 14px !important;
+}
+.workspace-main input,
+.workspace-main select,
+.workspace-main textarea,
+.auth-page input,
+.auth-page select,
+.auth-page textarea {
+  min-height: 42px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.workspace-main select,
+.auth-page select,
+.landing-page select {
+  appearance: none;
+  padding-right: 38px !important;
+  background-image: linear-gradient(45deg, transparent 50%, var(--stratiq-muted) 50%), linear-gradient(135deg, var(--stratiq-muted) 50%, transparent 50%);
+  background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+.workspace-main label,
+.auth-page label {
+  font-size: 13px;
+  line-height: 1.45;
+}
+.workspace-main h2,
+.workspace-main h3,
+.auth-page h2,
+.auth-page h3 {
+  line-height: 1.25;
+}
+.workspace-main h2 {
+  font-size: 16px;
+}
+.workspace-main h3 {
+  font-size: 14px;
+}
+.workspace-main th,
+.workspace-main td {
+  font-size: 13px;
+}
+.workspace-main p,
+.workspace-main small {
+  line-height: 1.55;
+}
+.workspace-main input::placeholder,
+.workspace-main textarea::placeholder,
+.auth-page input::placeholder,
+.auth-page textarea::placeholder {
+  color: var(--stratiq-subtle);
+}
 article,
 section {
   scroll-margin-top: 80px;
