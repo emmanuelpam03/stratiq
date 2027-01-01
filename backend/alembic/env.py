@@ -5,10 +5,10 @@ from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
+import models  # noqa: F401
 from core.config import get_settings
 from db.base import Base
 from db.session import _database_engine_config, get_engine
-import models  # noqa: F401
 
 config = context.config
 if config.config_file_name is not None:

@@ -12,6 +12,12 @@ class Settings(BaseSettings):
     database_url: str | None = None
     redis_url: str = "redis://localhost:6379/0"
     cors_origins: str = Field(default="http://localhost:5173")
+    auth_jwt_secret: str | None = None
+    auth_jwt_algorithm: str = "HS256"
+    ctrader_client_id: str | None = None
+    ctrader_client_secret: str | None = None
+    ctrader_redirect_uri: str | None = None
+    ctrader_environment: str = "demo"
 
     @field_validator("database_url", mode="before")
     @classmethod
