@@ -1,14 +1,21 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Outfit", "Segoe UI", sans-serif;
+  --font-display: "Syne", "Outfit", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
 .setting-button {
-  min-height: 36px;
+  min-height: 40px;
   border: 1px solid var(--stratiq-line);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--stratiq-surface);
   color: var(--stratiq-text);
-  padding: 8px 12px;
-  font-size: 10px;
+  padding: 8px 14px;
+  font-size: 14px;
   font-weight: 600;
+  letter-spacing: -0.01em;
   transition: border-color .15s, background-color .15s;
 }
 
@@ -23,8 +30,9 @@
 }
 
 :root {
-  --stratiq-font-body: "DM Sans", "Segoe UI", sans-serif;
-  --stratiq-font-heading: "Manrope", "DM Sans", sans-serif;
+  --stratiq-font-body: "Outfit", "Segoe UI", sans-serif;
+  --stratiq-font-heading: "Syne", "Outfit", sans-serif;
+  --stratiq-font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --stratiq-page: #101114;
   --stratiq-surface: #181a1f;
   --stratiq-raised: #20232a;
@@ -88,20 +96,45 @@ body { margin: 0; min-width: 320px; min-height: 100vh; font-family: var(--strati
 button, a, input, select, textarea { font: inherit; }
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--stratiq-font-heading);
+  font-weight: 700;
   text-wrap: balance;
 }
 h1 {
-  letter-spacing: -.035em;
-  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
 }
 h2, h3, h4 {
-  letter-spacing: -.018em;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
 }
 body {
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 15px;
+  line-height: 1.55;
   font-variant-numeric: tabular-nums;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+.eyebrow {
+  margin: 0;
+  font-family: var(--stratiq-font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--stratiq-muted);
+}
+.page-title {
+  margin: 6px 0 0;
+  font-size: clamp(1.75rem, 2vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+.lede {
+  margin: 8px 0 0;
+  max-width: 68ch;
+  color: var(--stratiq-muted);
+  font-size: 15px;
+  line-height: 1.55;
 }
 button, [role="button"], a, input, select, textarea {
   -webkit-tap-highlight-color: transparent;
@@ -127,10 +160,15 @@ table {
 input,
 select,
 textarea {
-  font-size: 13px;
+  font-size: 15px;
 }
 .workspace-main {
   font-size: 15px;
+}
+.num {
+  font-family: var(--stratiq-font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
 }
 .workspace-app select,
 .workspace-app input,
@@ -187,14 +225,24 @@ textarea {
   line-height: 1.25;
 }
 .workspace-main h2 {
-  font-size: 16px;
+  font-size: 1.0625rem;
 }
 .workspace-main h3 {
-  font-size: 14px;
+  font-size: 0.9375rem;
 }
 .workspace-main th,
 .workspace-main td {
-  font-size: 13px;
+  font-size: 14px;
+}
+.landing-page :where([class*="text-[8px]"], [class*="text-[9px]"], [class*="text-[10px]"], [class*="text-[11px]"]),
+.auth-page :where([class*="text-[8px]"], [class*="text-[9px]"], [class*="text-[10px]"], [class*="text-[11px]"]),
+.workspace-app :where([class*="text-[8px]"], [class*="text-[9px]"], [class*="text-[10px]"], [class*="text-[11px]"]) {
+  font-size: 12px !important;
+}
+.landing-page :where([class*="text-[13px]"]),
+.auth-page :where([class*="text-[13px]"]),
+.workspace-app :where([class*="text-[13px]"]) {
+  font-size: 14px !important;
 }
 .workspace-main p,
 .workspace-main small {

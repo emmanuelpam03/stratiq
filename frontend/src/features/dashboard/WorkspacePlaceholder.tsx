@@ -8,8 +8,8 @@ export function WorkspacePlaceholder({ title }: { title: string }) {
         <span className="mx-auto grid size-11 place-items-center rounded-xl bg-[var(--stratiq-raised)] text-[var(--stratiq-accent)]">
           <Construction size={20} />
         </span>
-        <p className="mt-5 mb-1 text-[10px] font-semibold uppercase tracking-[.13em] text-[var(--stratiq-subtle)]">Workspace</p>
-        <h1 className="m-0 text-xl font-semibold tracking-[-.03em]">{title}</h1>
+        <p className="eyebrow mt-5 mb-2">Workspace</p>
+        <h1 className="page-title">{title}</h1>
         <p className="mt-2 mb-0 text-sm leading-6 text-[var(--stratiq-muted)]">
           This section is not part of the dashboard prototype yet.
         </p>

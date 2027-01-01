@@ -25,29 +25,29 @@ export function DashboardPage() {
       <EquityChart title="Sample equity" />
       <Kpis items={[["Active bots", "1"], ["Paused", "1"], ["Trades", "5"], ["Wins", "3"], ["Win rate", "60%"]]} />
       <Panel title="Open positions (sample)">
-        <table className="w-full border-collapse text-[13px] whitespace-nowrap">
+        <table className="w-full border-collapse text-sm whitespace-nowrap">
           <thead>
             <tr>
               {["Instrument", "Side", "Lots", "Entry", "Current", "Stop", "Target", "Floating P/L"].map((header) => (
-                <th className="border-b border-[var(--stratiq-line)] px-2 py-2.5 text-left font-medium text-[var(--stratiq-muted)]" key={header}>{header}</th>
+                <th className="border-b border-[var(--stratiq-line)] px-2 py-3 text-left text-xs font-semibold tracking-[0.08em] text-[var(--stratiq-muted)] uppercase" key={header}>{header}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             <tr>
-              {["EURUSD", "Buy", "0.20", "1.0840", "1.0871", "1.0810", "1.0900"].map((cell) => <td className="border-b border-[var(--stratiq-line)] px-2 py-2.5" key={cell}>{cell}</td>)}
-              <td className="border-b border-[var(--stratiq-line)] px-2 py-2.5">{money(62)}</td>
+              {["EURUSD", "Buy", "0.20", "1.0840", "1.0871", "1.0810", "1.0900"].map((cell) => <td className="border-b border-[var(--stratiq-line)] px-2 py-3" key={cell}>{cell}</td>)}
+              <td className="border-b border-[var(--stratiq-line)] px-2 py-3">{money(62)}</td>
             </tr>
             <tr>
-              {["XAUUSD", "Sell", "0.05", "2618.0", "2622.4", "2634.0", "2590.0"].map((cell) => <td className="border-b border-[var(--stratiq-line)] px-2 py-2.5" key={cell}>{cell}</td>)}
-              <td className="border-b border-[var(--stratiq-line)] px-2 py-2.5">{money(-22)}</td>
+              {["XAUUSD", "Sell", "0.05", "2618.0", "2622.4", "2634.0", "2590.0"].map((cell) => <td className="border-b border-[var(--stratiq-line)] px-2 py-3" key={cell}>{cell}</td>)}
+              <td className="border-b border-[var(--stratiq-line)] px-2 py-3">{money(-22)}</td>
             </tr>
           </tbody>
         </table>
       </Panel>
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel title="Recent activity">
-          <div className="grid gap-2 text-[13px]">
+          <div className="grid gap-2.5 text-sm leading-relaxed">
             <p className="m-0">Simulated buy on EURUSD</p>
             <p className="m-0">Index fade reported an error</p>
             <p className="m-0">Practice account synced</p>
@@ -55,7 +55,7 @@ export function DashboardPage() {
           </div>
         </Panel>
         <Panel title="Health and risk">
-          <div className="grid gap-2 text-[13px]">
+          <div className="grid gap-2.5 text-sm leading-relaxed">
             <p className="m-0">⚠ Main (LIVE) authorisation expired</p>
             <p className="m-0">⚠ Daily loss used: 36% of limit</p>
             <p className="m-0">✕ Index fade needs attention</p>

@@ -69,6 +69,11 @@ const HelpSupportPage = lazy(() =>
     default: HelpSupportPage,
   })),
 )
+const OnboardingPage = lazy(() =>
+  import("@/features/onboarding/OnboardingPage").then(({ OnboardingPage }) => ({
+    default: OnboardingPage,
+  })),
+)
 
 export function AppRouter() {
   return (
@@ -80,7 +85,14 @@ export function AppRouter() {
         <Route path="/forgot" element={<AuthPage />} />
         <Route path="/reset" element={<AuthPage />} />
         <Route path="/verify" element={<AuthPage />} />
-        <Route path="/onboarding" element={<AuthPage />} />
+        <Route
+          path="/onboarding"
+          element={
+            <Suspense fallback={<div className="grid min-h-screen place-items-center bg-[var(--stratiq-page)] text-sm text-[var(--stratiq-muted)]">Loading onboarding…</div>}>
+              <OnboardingPage />
+            </Suspense>
+          }
+        />
         <Route element={<AppLayout />}>
           <Route
             path="/dashboard"

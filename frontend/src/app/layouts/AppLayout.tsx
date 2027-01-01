@@ -91,8 +91,16 @@ export function AppLayout() {
           onClick={() => setMobileNavOpen(false)}
         />
       )}
-      <aside className={`${mobileNavOpen ? "flex" : "hidden"} fixed inset-y-0 left-0 z-50 w-[232px] ${collapsed ? "md:w-14" : ""} flex-col border-r border-[var(--stratiq-line)] bg-[var(--stratiq-surface)] px-3 py-[18px] md:flex`}>
-        <label className={`${collapsed ? "md:sr-only" : ""} mb-4 block px-2 text-[13px]`} htmlFor="workspace-switcher">
+      <aside className={`${mobileNavOpen ? "flex" : "hidden"} fixed inset-y-0 left-0 z-50 w-[252px] ${collapsed ? "md:w-16" : ""} flex-col border-r border-[var(--stratiq-line)] bg-[var(--stratiq-surface)] px-3 py-4 md:flex`}>
+        <Link
+          className={`mb-5 flex items-center gap-2.5 rounded-xl px-2 py-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stratiq-accent)] ${collapsed ? "md:justify-center md:px-0" : ""}`}
+          to="/dashboard"
+          aria-label="Stratiq home"
+        >
+          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--stratiq-accent)] font-[family-name:var(--stratiq-font-heading)] text-sm font-bold text-[var(--stratiq-button-text)]">S</span>
+          <span className={`font-[family-name:var(--stratiq-font-heading)] text-[15px] font-bold tracking-[0.16em] ${collapsed ? "md:hidden" : ""}`}>STRATIQ</span>
+        </Link>
+        <label className={`${collapsed ? "md:sr-only" : ""} mb-5 block px-1 text-sm`} htmlFor="workspace-switcher">
           <select
             className={`${fieldClass} w-full ${collapsed ? "md:hidden" : ""}`}
             id="workspace-switcher"
@@ -104,15 +112,15 @@ export function AppLayout() {
           </select>
           {collapsed && <span className="sr-only">Workspace</span>}
         </label>
-        <nav className="min-h-0 flex-1 space-y-5 overflow-y-auto" aria-label="Main">
+        <nav className="min-h-0 flex-1 space-y-6 overflow-y-auto" aria-label="Main">
           {navigationGroups.map(({ label, items }) => (
             <div key={label}>
-              <small className={`mb-1.5 block px-3 text-[10px] font-bold tracking-[.09em] text-[var(--stratiq-muted)] uppercase ${collapsed ? "md:sr-only" : ""}`}>{label}</small>
+              <small className={`eyebrow mb-2 block px-3 ${collapsed ? "md:sr-only" : ""}`}>{label}</small>
               <div className="space-y-0.5">
                 {items.map(({ to, label: itemLabel, icon: Icon }) => (
                   <NavLink
                     className={({ isActive }) =>
-                      `flex min-h-11 items-center gap-3 rounded-[8px] px-3 text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stratiq-accent)] ${
+                      `flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium tracking-[-0.01em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stratiq-accent)] ${
                         isActive
                           ? "bg-[var(--stratiq-page)] text-[var(--stratiq-text)] shadow-[inset_3px_0_0_var(--stratiq-accent)]"
                           : "text-[var(--stratiq-muted)] hover:bg-[var(--stratiq-raised)] hover:text-[var(--stratiq-text)]"
@@ -142,8 +150,8 @@ export function AppLayout() {
         </button>
       </aside>
 
-      <div className={`min-h-screen ${collapsed ? "md:ml-14" : "md:ml-[232px]"}`}>
-        <header className="sticky top-0 z-30 flex min-h-[62px] flex-wrap items-center gap-2 border-b border-[var(--stratiq-line)] bg-[var(--stratiq-surface)] px-4 py-3 sm:px-[22px]">
+      <div className={`min-h-screen ${collapsed ? "md:ml-16" : "md:ml-[252px]"}`}>
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-[var(--stratiq-line)] bg-[var(--stratiq-surface)] px-4 sm:px-6">
           <button
             className={buttonClass + " md:hidden"}
             type="button"
@@ -161,11 +169,12 @@ export function AppLayout() {
           >
             <PanelLeft size={16} />
           </button>
-          <span className="min-w-0 truncate text-[14px] text-[var(--stratiq-muted)]">
-            Workspace / <strong className="font-semibold text-[var(--stratiq-text)]">{currentPage}</strong>
+          <span className="min-w-0 truncate text-sm text-[var(--stratiq-muted)]">
+            Workspace <span aria-hidden="true">/</span> <strong className="font-semibold text-[var(--stratiq-text)]">{currentPage}</strong>
           </span>
+          <div className="ml-auto flex shrink-0 items-center gap-2">
           <input
-            className={`${fieldClass} ml-auto hidden w-[170px] sm:block`}
+            className={`${fieldClass} hidden w-[180px] lg:block`}
             list="workspace-pages"
             aria-label="Search pages"
             placeholder="Search pages"
@@ -183,11 +192,13 @@ export function AppLayout() {
           <button className={buttonClass} type="button" aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} onClick={toggleTheme}>Theme</button>
           <Link className={buttonClass} to="/help-support" aria-label="Help">?</Link>
           <button className={buttonClass} type="button" aria-label="Account menu" onClick={() => setAccountOpen(true)}>EM</button>
+          </div>
         </header>
-        <main className="workspace-main mx-auto grid w-full max-w-[1600px] content-start gap-4 px-4 py-6 sm:px-6">
-          <div>
-            <h1 className="m-0 text-[28px] leading-tight font-bold tracking-[-.032em]">{currentPage}</h1>
-            <span className="text-[14px] text-[var(--stratiq-muted)]">Prototype with sample data. No live broker connection.</span>
+        <main className="workspace-main mx-auto grid w-full max-w-[1440px] content-start gap-6 px-4 py-8 sm:px-8">
+          <div className="border-b border-[var(--stratiq-line)] pb-5">
+            <p className="eyebrow">Workspace</p>
+            <h1 className="page-title">{currentPage}</h1>
+            <p className="lede">Prototype with sample data. No live broker connection.</p>
           </div>
           <Outlet />
         </main>

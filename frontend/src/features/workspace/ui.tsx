@@ -2,18 +2,18 @@ import { useEffect, useId, useState, type ReactNode } from "react"
 import type { AccountEnv } from "@/features/workspace/workspace-store"
 
 export const fieldClass =
-  "min-h-9 rounded-md border border-[var(--stratiq-line)] bg-[var(--stratiq-surface)] px-2.5 text-[13px] text-[var(--stratiq-text)] outline-none focus-visible:outline-2 focus-visible:outline-[var(--stratiq-accent)]"
+  "min-h-10 rounded-[10px] border border-[var(--stratiq-line)] bg-[var(--stratiq-surface)] px-3 text-sm text-[var(--stratiq-text)] outline-none focus-visible:outline-2 focus-visible:outline-[var(--stratiq-accent)]"
 
 export const buttonClass =
-  "inline-flex min-h-9 items-center justify-center rounded-md border border-[var(--stratiq-line)] bg-[var(--stratiq-surface)] px-2.5 text-[13px] text-[var(--stratiq-text)] transition hover:border-[var(--stratiq-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stratiq-accent)] disabled:cursor-default disabled:opacity-50"
+  "inline-flex min-h-10 items-center justify-center rounded-[10px] border border-[var(--stratiq-line)] bg-[var(--stratiq-surface)] px-3 text-sm font-medium tracking-[-0.01em] text-[var(--stratiq-text)] transition hover:border-[var(--stratiq-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stratiq-accent)] disabled:cursor-default disabled:opacity-50"
 
 export const primaryButtonClass =
-  "inline-flex min-h-9 items-center justify-center rounded-md border border-[var(--stratiq-accent)] bg-[var(--stratiq-accent)] px-2.5 text-[13px] font-semibold text-[var(--stratiq-button-text)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stratiq-accent)] disabled:cursor-default disabled:opacity-50"
+  "inline-flex min-h-10 items-center justify-center rounded-[10px] border border-[var(--stratiq-accent)] bg-[var(--stratiq-accent)] px-3.5 text-sm font-semibold tracking-[-0.01em] text-[var(--stratiq-button-text)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--stratiq-accent)] disabled:cursor-default disabled:opacity-50"
 
 export function money(value: number) {
   const negative = value < 0
   return (
-    <span className={negative ? "text-[var(--stratiq-red)]" : "text-[var(--stratiq-green)]"}>
+    <span className={`num ${negative ? "text-[var(--stratiq-red)]" : "text-[var(--stratiq-green)]"}`}>
       {negative ? "▼ −" : "▲ +"}${Math.abs(value).toFixed(2)}
     </span>
   )
@@ -26,7 +26,7 @@ export function formatMoney(value: number) {
 export function EnvTag({ env }: { env: AccountEnv }) {
   const live = env === "LIVE"
   return (
-    <span className={`rounded-full border border-dashed px-2 py-0.5 text-[11px] ${live ? "border-[var(--stratiq-amber)] font-bold text-[var(--stratiq-amber)]" : "border-[var(--stratiq-accent)] text-[var(--stratiq-text)]"}`}>
+    <span className={`rounded-full border border-dashed px-2.5 py-1 text-xs font-semibold tracking-[0.04em] ${live ? "border-[var(--stratiq-amber)] text-[var(--stratiq-amber)]" : "border-[var(--stratiq-accent)] text-[var(--stratiq-text)]"}`}>
       {live ? "● LIVE" : "◌ DEMO"}
     </span>
   )
@@ -34,8 +34,8 @@ export function EnvTag({ env }: { env: AccountEnv }) {
 
 export function Panel({ title, children }: { title: ReactNode; children: ReactNode }) {
   return (
-    <section className="min-w-0 overflow-x-auto rounded-[11px] border border-[var(--stratiq-line)] bg-[var(--stratiq-surface)] p-[17px]">
-      <h2 className="m-0 mb-2 text-[15px] font-semibold">{title}</h2>
+    <section className="min-w-0 overflow-x-auto rounded-2xl border border-[var(--stratiq-line)] bg-[var(--stratiq-surface)] p-5">
+      <h2 className="m-0 mb-4 text-[17px] font-semibold">{title}</h2>
       {children}
     </section>
   )
@@ -43,11 +43,11 @@ export function Panel({ title, children }: { title: ReactNode; children: ReactNo
 
 export function Kpis({ items }: { items: Array<[string, ReactNode]> }) {
   return (
-    <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3 xl:grid-cols-6">
+    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
       {items.map(([label, value]) => (
-        <div className="rounded-[10px] border border-[var(--stratiq-line)] bg-[var(--stratiq-surface)] px-3 py-[15px]" key={label}>
-          <span className="text-[13px] text-[var(--stratiq-muted)]">{label}</span>
-          <b className="mt-1 block text-[21px] font-semibold tracking-[-.02em]">{value}</b>
+        <div className="rounded-2xl border border-[var(--stratiq-line)] bg-[var(--stratiq-surface)] px-4 py-4" key={label}>
+          <span className="eyebrow">{label}</span>
+          <b className="num mt-2 block text-[22px] font-medium tracking-[-0.04em]">{value}</b>
         </div>
       ))}
     </div>
@@ -67,7 +67,7 @@ export function SelectField({
 }) {
   const id = useId()
   return (
-    <label className="inline-flex items-center gap-2 text-[13px]" htmlFor={id}>
+    <label className="inline-flex items-center gap-2 text-sm text-[var(--stratiq-muted)]" htmlFor={id}>
       {label}
       <select
         className={fieldClass}
@@ -83,7 +83,7 @@ export function SelectField({
 
 export function StatusLine({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <div className="flex items-center justify-between gap-3 border-b border-[var(--stratiq-line)] py-2.5 text-[13px] last:border-0">
+    <div className="flex items-center justify-between gap-3 border-b border-[var(--stratiq-line)] py-3 text-sm last:border-0">
       <span className="text-[var(--stratiq-muted)]">{label}</span>
       <b>{value}</b>
     </div>
@@ -92,9 +92,9 @@ export function StatusLine({ label, value }: { label: string; value: ReactNode }
 
 export function DetailTile({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <div className="rounded-[9px] border border-[var(--stratiq-line)] p-3.5">
-      <small className="text-[11px] text-[var(--stratiq-muted)]">{label}</small>
-      <b className="mt-1 block text-lg">{value}</b>
+    <div className="rounded-xl border border-[var(--stratiq-line)] p-4">
+      <small className="eyebrow">{label}</small>
+      <b className="num mt-2 block text-lg font-medium">{value}</b>
     </div>
   )
 }
@@ -105,7 +105,7 @@ export function Bars({ title, rows }: { title: string; rows: Array<[string, numb
       <div className="grid gap-2">
         {rows.map(([label, value]) => (
           <div className="flex flex-wrap items-center gap-2" key={label}>
-            <span className="w-28 shrink-0 text-[13px]">{label}</span>
+            <span className="w-28 shrink-0 text-sm">{label}</span>
             <span
               className="inline-block h-2.5 rounded-sm"
               style={{
@@ -139,7 +139,7 @@ export function EquityChart({ title }: { title: string }) {
         {Object.keys(rangePoints).map((item) => (
           <button className={item === range ? primaryButtonClass : buttonClass} key={item} onClick={() => setRange(item)} type="button">{item}</button>
         ))}
-        <span className="text-[13px] text-[var(--stratiq-muted)]">{tip}</span>
+        <span className="text-sm text-[var(--stratiq-muted)]">{tip}</span>
       </div>
       <svg
         viewBox="0 0 600 140"
@@ -158,7 +158,7 @@ export function EquityChart({ title }: { title: string }) {
           <path d="M0 20H600M0 70H600M0 120H600" />
         </g>
         <path d={`M${path}`} fill="none" stroke="var(--stratiq-accent)" strokeWidth="2" />
-        <g fill="var(--stratiq-muted)" fontSize="10">
+        <g fill="var(--stratiq-muted)" fontFamily="IBM Plex Mono, ui-monospace, monospace" fontSize="11">
           <text y="17">$10,300</text>
           <text y="117">$9,850</text>
           <text y="136">{range} ago</text>
@@ -187,12 +187,12 @@ export function DataTable({
   })
 
   return (
-    <table className="w-full border-collapse text-[13px] whitespace-nowrap">
+    <table className="w-full border-collapse text-sm whitespace-nowrap">
       <thead>
         <tr>
           {headers.map((header, column) => (
             <th
-              className="cursor-pointer border-b border-[var(--stratiq-line)] px-2 py-2.5 text-left font-medium text-[var(--stratiq-muted)]"
+              className="cursor-pointer border-b border-[var(--stratiq-line)] px-2 py-3 text-left text-xs font-semibold tracking-[0.08em] text-[var(--stratiq-muted)] uppercase"
               key={header}
               onClick={() => setSort({ column, direction: sort?.column === column && sort.direction === 1 ? -1 : 1 })}
             >
@@ -209,7 +209,7 @@ export function DataTable({
             onClick={() => onRow?.(index)}
           >
             {row.map((cell, cellIndex) => (
-              <td className="border-b border-[var(--stratiq-line)] px-2 py-2.5" key={cellIndex}>{cell}</td>
+              <td className="border-b border-[var(--stratiq-line)] px-2 py-3" key={cellIndex}>{cell}</td>
             ))}
           </tr>
         ))}
@@ -231,7 +231,7 @@ export function useNotice() {
 export function Notice({ message }: { message: string }) {
   if (!message) return null
   return (
-    <div className="fixed right-3 bottom-3 z-[80] rounded-md bg-[var(--stratiq-accent)] px-3.5 py-2 text-[13px] text-[var(--stratiq-button-text)]" role="status">
+    <div className="fixed right-4 bottom-4 z-[80] rounded-xl bg-[var(--stratiq-accent)] px-4 py-2.5 text-sm font-medium text-[var(--stratiq-button-text)]" role="status">
       {message}
     </div>
   )
@@ -256,14 +256,14 @@ export function Dialog({
   return (
     <div className="fixed inset-0 z-[70] grid place-items-center bg-black/50 p-4" role="presentation" onClick={onClose}>
       <div
-        className="grid w-[min(440px,92vw)] gap-3 rounded-lg border border-[var(--stratiq-line)] bg-[var(--stratiq-surface)] p-4 text-[var(--stratiq-text)]"
+        className="grid w-[min(460px,92vw)] gap-4 rounded-2xl border border-[var(--stratiq-line)] bg-[var(--stratiq-surface)] p-5 text-[var(--stratiq-text)]"
         role="dialog"
         aria-modal="true"
         aria-label={title}
         onClick={(event) => event.stopPropagation()}
       >
-        <h2 className="m-0 text-[15px] font-semibold">{title}</h2>
-        <div className="text-[13px]">{children}</div>
+        <h2 className="m-0 text-lg font-semibold">{title}</h2>
+        <div className="text-sm leading-relaxed">{children}</div>
         <div className="flex flex-wrap gap-2">
           <button className={buttonClass} onClick={onClose} type="button">Close</button>
           {confirmLabel && <button className={primaryButtonClass} onClick={onConfirm} type="button">{confirmLabel}</button>}

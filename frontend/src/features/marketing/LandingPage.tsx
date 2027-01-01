@@ -163,7 +163,7 @@ function StrategyChart({ strategyIndex }: { strategyIndex: number }) {
 }
 
 const buttonBase =
-  "inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border px-4 text-xs font-semibold transition hover:-translate-y-px focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+  "inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[10px] border px-4 text-sm font-semibold tracking-[-0.01em] transition hover:-translate-y-px focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
 const buttonPrimary =
   `${buttonBase} border-[var(--accent)] bg-[var(--accent)] hover:brightness-110`
 
@@ -205,7 +205,7 @@ export function LandingPage() {
       <div className="mx-auto min-h-screen w-full max-w-[1600px]">
         <header className="relative z-20 flex min-h-[76px] items-center justify-between gap-7 border-b border-[var(--line)] px-[clamp(24px,5.2vw,64px)] max-[680px]:min-h-[66px] max-[680px]:gap-2 max-[680px]:px-5 max-[380px]:px-[14px]">
           <a
-            className="inline-flex shrink-0 items-center gap-2.5 text-base font-bold tracking-[.08em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+            className="inline-flex shrink-0 items-center gap-2.5 font-[family-name:var(--stratiq-font-heading)] text-base font-bold tracking-[0.16em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
             href="#top"
             aria-label="Stratiq home"
           >
@@ -214,7 +214,7 @@ export function LandingPage() {
             </span>
             <span className="max-[380px]:text-sm">STRATIQ</span>
           </a>
-          <nav className="ml-auto flex items-center gap-[clamp(22px,3.2vw,42px)] text-[13px] text-[var(--muted)] max-[680px]:hidden" aria-label="Main navigation">
+          <nav className="ml-auto flex items-center gap-[clamp(22px,3.2vw,42px)] text-sm text-[var(--muted)] max-[680px]:hidden" aria-label="Main navigation">
             <a className="transition-colors hover:text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]" href="#how">How it works</a>
             <a className="transition-colors hover:text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]" href="#control">Risk controls</a>
           </nav>
@@ -309,7 +309,7 @@ export function LandingPage() {
                 ))}
               </div>
               <div className="flex items-baseline justify-between pt-[14px] pb-0">
-                <div><span className="text-2xl font-semibold tracking-[-.04em]">2,396.00</span><span className="text-[10px] text-[var(--subtle)]"> USD</span></div>
+                <div><span className="num text-2xl font-medium tracking-[-.04em]">2,396.00</span><span className="text-xs text-[var(--subtle)]"> USD</span></div>
                 <span className="text-[11px] font-semibold text-[var(--green)]">{strategies[activeStrategy].movement} <span className="text-[10px] font-normal text-[var(--subtle)]">today</span></span>
               </div>
               <div id="strategy-chart-panel" role="tabpanel" aria-labelledby={`strategy-tab-${activeStrategy}`} className="mx-[-4px] min-w-0">
@@ -344,7 +344,7 @@ export function LandingPage() {
               ].map(([number, title, description]) => (
                 <article className="min-w-0 border-t border-[var(--line)] pt-5 pr-[18px] pb-[3px] max-[680px]:px-0 max-[680px]:pt-4" key={number}>
                   <span className="flex items-center gap-3 text-[10px] font-bold tracking-[.08em] text-[var(--accent)]">{number}<span className="h-px w-7 bg-[var(--line)]" /></span>
-                  <h3 className="mt-[18px] mb-[7px] text-[15px] font-semibold tracking-[-.02em] max-[680px]:mt-3">{title}</h3>
+                  <h3 className="mt-4 mb-2 text-base font-semibold tracking-[-0.03em] max-[680px]:mt-3">{title}</h3>
                   <p className="m-0 max-w-[310px] text-xs leading-[1.8] text-[var(--muted)] max-[680px]:max-w-[440px]">{description}</p>
                 </article>
               ))}
@@ -369,7 +369,7 @@ export function LandingPage() {
               ].map(({ icon: Icon, title, description }) => (
                 <article className="min-h-[180px] rounded-[9px] border border-[var(--line)] bg-[var(--page)] p-5 max-[680px]:min-h-0 max-[680px]:p-[17px]" key={title}>
                   <span className="grid size-[34px] place-items-center rounded-lg border border-[rgba(123,156,255,.22)] bg-[var(--accent-soft)] text-[var(--accent)]"><Icon size={19} /></span>
-                  <h3 className="mt-4 mb-[7px] text-[15px] font-semibold tracking-[-.02em] max-[680px]:mt-3">{title}</h3>
+                  <h3 className="mt-4 mb-2 text-base font-semibold tracking-[-0.03em] max-[680px]:mt-3">{title}</h3>
                   <p className="m-0 max-w-[310px] text-xs leading-[1.8] text-[var(--muted)]">{description}</p>
                 </article>
               ))}

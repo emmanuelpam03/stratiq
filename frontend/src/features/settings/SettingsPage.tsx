@@ -150,8 +150,8 @@ export function SettingsPage() {
 
 function SettingsCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-xl border border-[var(--stratiq-line)] bg-[var(--stratiq-surface)] p-4 sm:p-[17px]">
-      <h2 className="m-0 mb-3 text-sm font-semibold">{title}</h2>
+    <section className="rounded-2xl border border-[var(--stratiq-line)] bg-[var(--stratiq-surface)] p-5">
+      <h2 className="m-0 mb-4 text-[17px] font-semibold">{title}</h2>
       {children}
     </section>
   )
@@ -159,9 +159,9 @@ function SettingsCard({ title, children }: { title: string; children: React.Reac
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <label className="block text-[10px] font-medium text-[var(--stratiq-muted)]">
-      <span className="mb-1.5 block">{label}</span>
-      <span className="block [&_input]:min-h-10 [&_input]:w-full [&_input]:rounded-lg [&_input]:border [&_input]:border-[var(--stratiq-line)] [&_input]:bg-[var(--stratiq-page)] [&_input]:px-3 [&_input]:text-[11px] [&_input]:text-[var(--stratiq-text)] [&_input]:outline-none [&_select]:min-h-10 [&_select]:w-full [&_select]:rounded-lg [&_select]:border [&_select]:border-[var(--stratiq-line)] [&_select]:bg-[var(--stratiq-page)] [&_select]:px-3 [&_select]:text-[11px] [&_select]:text-[var(--stratiq-text)] [&_select]:outline-none">
+    <label className="block text-sm font-medium text-[var(--stratiq-muted)]">
+      <span className="eyebrow mb-2 block">{label}</span>
+      <span className="block [&_input]:min-h-10 [&_input]:w-full [&_input]:rounded-[10px] [&_input]:border [&_input]:border-[var(--stratiq-line)] [&_input]:bg-[var(--stratiq-page)] [&_input]:px-3 [&_input]:text-sm [&_input]:text-[var(--stratiq-text)] [&_input]:outline-none [&_select]:min-h-10 [&_select]:w-full [&_select]:rounded-[10px] [&_select]:border [&_select]:border-[var(--stratiq-line)] [&_select]:bg-[var(--stratiq-page)] [&_select]:px-3 [&_select]:text-sm [&_select]:text-[var(--stratiq-text)] [&_select]:outline-none">
         {children}
       </span>
     </label>

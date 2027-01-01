@@ -16,7 +16,7 @@ import {
 import { useThemeStore } from "@/stores/theme-store"
 import "./AuthPage.css"
 
-type AuthView = "signup" | "signin" | "forgot" | "reset" | "verify" | "onboarding"
+type AuthView = "signup" | "signin" | "forgot" | "reset" | "verify"
 type Notice = { message: string; type: "error" | "info" }
 
 const authViews: Record<string, AuthView> = {
@@ -25,7 +25,6 @@ const authViews: Record<string, AuthView> = {
   "/forgot": "forgot",
   "/reset": "reset",
   "/verify": "verify",
-  "/onboarding": "onboarding",
 }
 
 const viewDescriptions: Record<AuthView, string> = {
@@ -34,7 +33,6 @@ const viewDescriptions: Record<AuthView, string> = {
   forgot: "We’ll help you get back into your workspace.",
   reset: "Choose a new password for your account.",
   verify: "One last step before you get started.",
-  onboarding: "Set up your workspace around the way you trade.",
 }
 
 const getPasswordStrength = (password: string) =>
@@ -129,7 +127,6 @@ function AuthScreen({ view }: { view: AuthView }) {
   const [confirmPassword, setConfirmPassword] = useState("")
   const [acceptedTerms, setAcceptedTerms] = useState(false)
   const [notice, setNotice] = useState<Notice | null>(null)
-  const [onboardingStep, setOnboardingStep] = useState(1)
 
   const setInfo = (message: string) => setNotice({ message, type: "info" })
   const clearNotice = () => setNotice(null)
@@ -153,14 +150,14 @@ function AuthScreen({ view }: { view: AuthView }) {
       return
     }
 
-    const messages: Record<Exclude<AuthView, "verify" | "onboarding">, string> = {
+    const messages: Record<Exclude<AuthView, "verify">, string> = {
       signup: "Account creation is not connected yet. Your details were not sent or saved.",
       signin: "Sign-in is not connected yet. Your credentials were not checked or saved.",
       forgot: "Password reset is not connected yet. No reset email was sent.",
       reset: "Password reset is not connected yet. Your password was not changed.",
     }
 
-    if (view !== "verify" && view !== "onboarding") {
+    if (view !== "verify") {
       setInfo(messages[view])
     }
   }
@@ -171,7 +168,6 @@ function AuthScreen({ view }: { view: AuthView }) {
     forgot: "Forgot password",
     reset: "Reset password",
     verify: "Verify your email",
-    onboarding: ["Welcome", "Your trading experience", "What do you trade?", "Connect cTrader", "You’re ready"][onboardingStep - 1],
   }[view]
 
   return (
@@ -181,7 +177,7 @@ function AuthScreen({ view }: { view: AuthView }) {
     >
       <header className="relative z-10 mx-auto flex h-[76px] w-full max-w-[1440px] items-center justify-between border-b border-[var(--auth-line)]">
         <Link
-          className="inline-flex items-center gap-2.5 font-bold tracking-[.08em] text-[var(--auth-text)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--auth-accent)]"
+          className="inline-flex items-center gap-2.5 font-[family-name:var(--stratiq-font-heading)] text-base font-bold tracking-[0.16em] text-[var(--auth-text)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--auth-accent)]"
           to="/"
         >
           <span className="grid size-8 place-items-center rounded-lg border border-[var(--auth-accent-border)] bg-[var(--auth-accent-soft)] text-[var(--auth-accent)]">
@@ -381,70 +377,7 @@ function AuthScreen({ view }: { view: AuthView }) {
           </div>
         )}
 
-        {view === "onboarding" && (
-          <div className="grid gap-4">
-            <div>
-              <div className="mb-2 flex items-center justify-between text-xs text-[var(--auth-muted)]">
-                <span>Step {onboardingStep} of 5</span>
-                <span>{onboardingStep * 20}%</span>
-              </div>
-              <div className="h-1.5 overflow-hidden rounded-full bg-[var(--auth-line)]">
-                <div className="h-full rounded-full bg-[var(--auth-accent)] transition-all" style={{ width: `${onboardingStep * 20}%` }} />
-              </div>
-            </div>
-            {onboardingStep === 1 && <p className="m-0 text-sm text-[var(--auth-muted)]">Build rules without code, backtest them and review your trading with AI.</p>}
-            {onboardingStep === 2 && (
-              <fieldset className="grid gap-2 border-0 p-0">
-                <legend className="mb-2 text-sm font-medium">How would you describe your trading experience?</legend>
-                {["Beginner", "Intermediate", "Advanced"].map((level) => (
-                  <label className="flex items-center gap-2 rounded-lg border border-[var(--auth-line)] bg-[var(--auth-surface)] p-3 text-sm" key={level}>
-                    <input className="size-4 accent-[var(--auth-accent)]" name="experience" type="radio" />
-                    {level}
-                  </label>
-                ))}
-              </fieldset>
-            )}
-            {onboardingStep === 3 && (
-              <fieldset className="grid gap-2 border-0 p-0">
-                <legend className="mb-2 text-sm font-medium">What do you trade?</legend>
-                {["Forex", "Gold and precious metals", "Indices", "Other instruments"].map((instrument) => (
-                  <label className="flex items-center gap-2 rounded-lg border border-[var(--auth-line)] bg-[var(--auth-surface)] p-3 text-sm" key={instrument}>
-                    <input className="size-4 accent-[var(--auth-accent)]" type="checkbox" />
-                    {instrument}
-                  </label>
-                ))}
-              </fieldset>
-            )}
-            {onboardingStep === 4 && (
-              <div className="grid gap-3">
-                <p className="m-0 text-sm text-[var(--auth-muted)]">Connect cTrader through its own authorisation flow. Stratiq never asks for your broker password.</p>
-                <div className="rounded-lg border border-[var(--auth-line)] bg-[var(--auth-surface)] p-3 text-xs leading-5 text-[var(--auth-muted)]">
-                  Demo accounts use virtual funds. Live accounts hold real money and carry risk.
-                </div>
-                <button className={secondaryButtonClass} type="button" onClick={() => setInfo("Broker authorisation is not configured yet.")}>Connect cTrader</button>
-              </div>
-            )}
-            {onboardingStep === 5 && <p className="m-0 text-sm text-[var(--auth-muted)]">Your workspace preview is ready. Your choices are not saved in this prototype.</p>}
-            {notice && <p className={`m-0 text-xs ${notice.type === "error" ? "text-[var(--auth-error)]" : "text-[var(--auth-accent)]"}`} role="status" aria-live="polite">{notice.message}</p>}
-            <div className="flex gap-2">
-              {onboardingStep > 1 && <button className={secondaryButtonClass} type="button" onClick={() => { setOnboardingStep(onboardingStep - 1); clearNotice() }}>Back</button>}
-              <button
-                className={primaryButtonClass}
-                type="button"
-                onClick={() => {
-                  clearNotice()
-                  if (onboardingStep < 5) setOnboardingStep(onboardingStep + 1)
-                  else setInfo("Onboarding is not connected yet. Your choices were not saved.")
-                }}
-              >
-                {onboardingStep === 5 ? "Finish setup" : "Continue"} <ArrowRight size={16} />
-              </button>
-            </div>
-            {onboardingStep < 5 && <button className="py-1 text-xs text-[var(--auth-muted)] hover:text-[var(--auth-text)]" type="button" onClick={() => { setOnboardingStep(onboardingStep + 1); clearNotice() }}>Skip this step</button>}
-          </div>
-        )}
-
-        {notice && view !== "onboarding" && (
+        {notice && (
           <p className={`m-0 rounded-xl border px-3 py-2.5 text-xs leading-5 ${notice.type === "error" ? "border-[var(--auth-error)]/30 bg-[var(--auth-error)]/5 text-[var(--auth-error)]" : "border-[var(--auth-accent)]/30 bg-[var(--auth-accent-soft)] text-[var(--auth-accent)]"}`} role="status" aria-live="polite">
             {notice.message}
           </p>
